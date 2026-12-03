@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BT4 Global — Five Financial Markets in One Privacy-First Android App</title>
+  <meta name="description" content="Free, privacy-first Android market tracker bringing Crypto, US Macro indicators, FX, Commodities, and Large Trade Flows into one calm screen. Zero personal data collected.">
+  <link rel="canonical" href="https://rhansui.github.io/bt4.html">
+  <link rel="icon" type="image/png" href="./bt4-assets/icon-512.png">
+
+  <!-- Open Graph / Uneed / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rhansui.github.io/bt4.html">
+  <meta property="og:title" content="BT4 Global — 5 Financial Markets, Zero Personal Data Collected">
+  <meta property="og:description" content="Track 24/7 Crypto charts, Large Trade Flows ($35,000+ on Binance), Multi-Timeframe RSI (14), US Macro, FX &amp; ECB daily rates, and Commodities in one free Android app.">
+  <meta property="og:image" content="https://rhansui.github.io/bt4-assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BT4 Global — 5 Financial Markets, Zero Personal Data Collected">
+  <meta name="twitter:description" content="Free, privacy-first Android market monitor built on public official and exchange data sources. Information only, not investment advice.">
+  <meta name="twitter:image" content="https://rhansui.github.io/bt4-assets/og-cover.jpg">
+
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --ink: #11181C;
+      --muted: #526068;
+      --border: #E2E0D8;
+      --accent: #0D7A63;
+      --accent-dark: #095C4A;
+      --gold: #B6892E;
+      --dark-card: #0F1418;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 245, 241, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink);
+      color: #FFFFFF !important;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600 !important;
+      font-size: 13.5px !important;
+      transition: background 150ms ease;
+    }
+    .nav-cta:hover { background: var(--accent-dark); }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #E8F3F0;
+      color: var(--accent-dark);
+      font-size: 12.5px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: clamp(34px, 4.4vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .lede {
+      font-size: 17.5px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15.5px;
+      box-shadow: 0 8px 22px rgba(13, 122, 99, 0.22);
+      transition: transform 120ms ease, background 150ms ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .btn-secondary:hover { border-color: #C7C3B6; }
+    .trust-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Hero Dual Phone Display */
+    .hero-phones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: var(--dark-card);
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid #242E36;
+      box-shadow: 0 24px 54px rgba(15, 20, 24, 0.16);
+    }
+    .hero-phones img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Pillars Strip */
+    .pillars {
+      padding: 20px 0 44px;
+    }
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .pillar-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .pillar h3 {
+      font-size: 16px;
+      font-weight: 750;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .pillar p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Screenshots Section */
+    .screens {
+      padding: 28px 0 56px;
+    }
+    .sec-head {
+      margin-bottom: 24px;
+    }
+    .sec-head h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .sec-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .screen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .screen-media {
+      background: var(--dark-card);
+      padding: 12px;
+    }
+    .screen-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .screen-body {
+      padding: 14px 16px 16px;
+    }
+    .screen-body h3 {
+      font-size: 15px;
+      font-weight: 750;
+      margin-bottom: 4px;
+    }
+    .screen-body p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Privacy & Transparency Band */
+    .privacy-band {
+      background: var(--dark-card);
+      color: #F2F4F5;
+      border-radius: 20px;
+      padding: 32px 34px;
+      margin-bottom: 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .privacy-band h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .privacy-band p {
+      color: #B4C0C7;
+      font-size: 14.5px;
+      margin-bottom: 8px;
+    }
+    .privacy-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14.5px;
+      width: 100%;
+      max-width: 260px;
+    }
+    .btn-ghost-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #D5E0E5;
+      border: 1px solid #2D3B44;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 14px;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 42px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+      align-items: center;
+    }
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: #6B777F;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .privacy-band { grid-template-columns: 1fr; }
+      .pillar-grid, .screen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .privacy-actions { align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 34px 0 32px; }
+      .nav-links .hide-sm { display: none; }
+      .pillar-grid, .screen-grid { grid-template-columns: 1fr; }
+      .privacy-band { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./bt4.html">
+        <img src="./bt4-assets/icon-512.png" alt="BT4 Global icon" width="34" height="34">
+        <span>BT4 Global</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-sm" href="#features">Markets</a>
+        <a class="hide-sm" href="#screenshots">Screenshots</a>
+        <a class="hide-sm" href="./bt4-privacy.html">Privacy</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.bt4global.terminal" target="_blank" rel="noopener noreferrer">Google Play &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Android · Free to Download · Zero Personal Data Collected</div>
+          <h1>Five financial markets.<br>One calm Android screen.</h1>
+          <p class="lede">
+            BT4 Global brings live Crypto charts, Large Trade Flows, Multi-Timeframe RSI (14), US Macro indicators, FX &amp; ECB daily rates, and Commodities together without account sign-ups or personal tracking.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.bt4global.terminal" target="_blank" rel="noopener noreferrer">
+              Get BT4 Global on Google Play &rarr;
+            </a>
+            <a class="btn-secondary" href="#screenshots">View app screens</a>
+          </div>
+          <p class="trust-note">
+            Supports English, Turkish, German, and Spanish · Built on public official &amp; exchange data · Information only, not investment advice.
+          </p>
+        </div>
+
+        <div class="hero-phones" aria-label="BT4 Global Android app previews">
+          <img src="./bt4-assets/screen-1.webp" alt="BT4 Global 24/7 Live Crypto Charts and Watchlist">
+          <img src="./bt4-assets/screen-2.webp" alt="BT4 Global Large Crypto Trade Flow Monitor">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="pillars">
+      <div class="wrap pillar-grid">
+        <div class="pillar">
+          <div class="pillar-kicker">Coverage</div>
+          <h3>5 Markets in One App</h3>
+          <p>Crypto, US Macro, Foreign Exchange, Commodities, and Large Trade Flows without switching tabs.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-kicker">Privacy</div>
+          <h3>Zero Personal Data</h3>
+          <p>No account required, no personal profiling, and local-first watchlists on your device.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-kicker">Transparency</div>
+          <h3>Public Data Sources</h3>
+          <p>Powered by public exchange feeds (Binance) and official sources including ECB, Fed, and SEC.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-kicker">Global</div>
+          <h3>4 Languages Ready</h3>
+          <p>Switch cleanly between English, Turkish, German, and Spanish right inside the terminal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="screens">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Inside BT4 Global</h2>
+          <p>Real Android screens designed for clear, distraction-free market monitoring.</p>
+        </div>
+        <div class="screen-grid">
+          <article class="screen-card">
+            <div class="screen-media">
+              <img src="./bt4-assets/screen-1.webp" alt="24/7 Live Crypto Charts screen" loading="lazy">
+            </div>
+            <div class="screen-body">
+              <h3>24/7 Live Crypto Charts</h3>
+              <p>Live candlestick view and multi-asset watchlist for BTC, ETH, SOL, and major pairs.</p>
+            </div>
+          </article>
+
+          <article class="screen-card">
+            <div class="screen-media">
+              <img src="./bt4-assets/screen-2.webp" alt="Large Crypto Trade Flow Monitor screen" loading="lazy">
+            </div>
+            <div class="screen-body">
+              <h3>Large Trade Flow Monitor</h3>
+              <p>Tracks large trades ($35,000+ threshold across 13 major coins on Binance) for factual observation.</p>
+            </div>
+          </article>
+
+          <article class="screen-card">
+            <div class="screen-media">
+              <img src="./bt4-assets/screen-3.webp" alt="Multi-timeframe RSI 14 scanner screen" loading="lazy">
+            </div>
+            <div class="screen-body">
+              <h3>Mathematical RSI (14)</h3>
+              <p>Multi-timeframe RSI (14) overview across 15m, 1h, 4h, and 1d intervals at a glance.</p>
+            </div>
+          </article>
+
+          <article class="screen-card">
+            <div class="screen-media">
+              <img src="./bt4-assets/screen-4.webp" alt="FX and Daily ECB Reference Rates screen" loading="lazy">
+            </div>
+            <div class="screen-body">
+              <h3>FX, ECB &amp; US Macro</h3>
+              <p>Daily ECB reference currency rates alongside US macroeconomic indicators and commodities.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="privacy-band">
+        <div>
+          <h2>Built for market visibility, not data harvesting.</h2>
+          <p>BT4 Global is a free Android market information and monitoring tool. It is not a brokerage, wallet, or signal service, and does not collect personal user data.</p>
+          <p>All thresholds (such as $35,000+ trade flow filters) are BT4's own observational settings — information only, never a forecast.</p>
+        </div>
+        <div class="privacy-actions">
+          <a class="btn-light" href="https://play.google.com/store/apps/details?id=com.bt4global.terminal" target="_blank" rel="noopener noreferrer">Download on Google Play</a>
+          <a class="btn-ghost-dark" href="./bt4-privacy.html">Read Privacy Policy</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-row">
+        <span><strong>BT4 Global</strong> · Android Market Monitor</span>
+        <div>
+          <a href="https://play.google.com/store/apps/details?id=com.bt4global.terminal" target="_blank" rel="noopener noreferrer">Google Play</a>
+          &nbsp;&middot;&nbsp;
+          <a href="./bt4-privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Information and educational market monitoring only. Not investment advice, financial advice, or a trading recommendation. Data may be delayed or subject to third-party source availability.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
